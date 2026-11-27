@@ -1,1 +1,333 @@
-Hello
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="根据原始录屏整理的小说到视频完整工作流教程。"
+    />
+    <title>小说到视频完整工作流</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div>
+          <p class="eyebrow">即梦优化器 · 实操教程</p>
+          <h1>小说到视频完整工作流</h1>
+        </div>
+        <div class="source-meta" aria-label="视频规格">
+          <span class="quality-dot" aria-hidden="true"></span>
+          <strong>原画播放</strong>
+          <span>1440 × 720</span>
+          <span>01:14</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="player-band" aria-labelledby="lesson-title">
+        <div class="container workspace">
+          <div class="video-column">
+            <div class="video-shell">
+              <video
+                id="lesson-video"
+                controls
+                preload="metadata"
+                playsinline
+                poster="assets/step-05-references.png"
+              >
+                <source src="assets/source.mp4" type="video/mp4" />
+                当前浏览器不支持视频播放。
+              </video>
+            </div>
+
+            <div class="now-playing" aria-live="polite">
+              <div class="current-number" id="current-number">01</div>
+              <div class="current-copy">
+                <div class="current-heading">
+                  <h2 id="lesson-title">上传小说文档</h2>
+                  <span id="current-range">00:00–00:10</span>
+                </div>
+                <p id="current-summary">
+                  选择优化模型，上传 TXT、Markdown 或 Word 小说文档。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="chapters" aria-labelledby="chapters-title">
+            <div class="chapters-heading">
+              <div>
+                <p class="eyebrow">视频时间轴</p>
+                <h2 id="chapters-title">课程章节</h2>
+              </div>
+              <span id="completion-count">0 / 6</span>
+            </div>
+
+            <ol class="chapter-list">
+              <li>
+                <button class="chapter is-active" type="button" data-chapter="0">
+                  <img src="assets/step-01-upload.png" alt="上传小说文档界面" />
+                  <span class="chapter-index">01</span>
+                  <span class="chapter-copy">
+                    <strong>上传小说文档</strong>
+                    <small>00:00 · 10 秒</small>
+                  </span>
+                  <span class="play-mark" aria-hidden="true">▶</span>
+                </button>
+              </li>
+              <li>
+                <button class="chapter" type="button" data-chapter="1">
+                  <img src="assets/step-02-script.png" alt="AI 优化分镜脚本界面" />
+                  <span class="chapter-index">02</span>
+                  <span class="chapter-copy">
+                    <strong>AI 优化分镜</strong>
+                    <small>00:10 · 24 秒</small>
+                  </span>
+                  <span class="play-mark" aria-hidden="true">▶</span>
+                </button>
+              </li>
+              <li>
+                <button class="chapter" type="button" data-chapter="2">
+                  <img src="assets/step-03-extract.png" alt="设定提取界面" />
+                  <span class="chapter-index">03</span>
+                  <span class="chapter-copy">
+                    <strong>提取角色与场景</strong>
+                    <small>00:34 · 13 秒</small>
+                  </span>
+                  <span class="play-mark" aria-hidden="true">▶</span>
+                </button>
+              </li>
+              <li>
+                <button class="chapter" type="button" data-chapter="3">
+                  <img src="assets/step-04-descriptions.png" alt="生成角色和场景描述界面" />
+                  <span class="chapter-index">04</span>
+                  <span class="chapter-copy">
+                    <strong>生成设定描述</strong>
+                    <small>00:47 · 11 秒</small>
+                  </span>
+                  <span class="play-mark" aria-hidden="true">▶</span>
+                </button>
+              </li>
+              <li>
+                <button class="chapter" type="button" data-chapter="4">
+                  <img src="assets/step-05-references.png" alt="角色与场景参考图界面" />
+                  <span class="chapter-index">05</span>
+                  <span class="chapter-copy">
+                    <strong>检查参考图</strong>
+                    <small>00:58 · 9 秒</small>
+                  </span>
+                  <span class="play-mark" aria-hidden="true">▶</span>
+                </button>
+              </li>
+              <li>
+                <button class="chapter" type="button" data-chapter="5">
+                  <img src="assets/step-06-video.png" alt="生成视频参数界面" />
+                  <span class="chapter-index">06</span>
+                  <span class="chapter-copy">
+                    <strong>配置视频任务</strong>
+                    <small>01:07 · 7 秒</small>
+                  </span>
+                  <span class="play-mark" aria-hidden="true">▶</span>
+                </button>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="guide-band" aria-labelledby="guide-title">
+        <div class="container guide-heading">
+          <div>
+            <p class="eyebrow">操作拆解</p>
+            <h2 id="guide-title">从小说文本到视频任务</h2>
+          </div>
+          <p>
+            核心顺序是先整理脚本，再提取角色与场景，最后统一生成参考素材和视频任务。
+          </p>
+        </div>
+
+        <nav class="step-rail" aria-label="教程步骤">
+          <div class="container step-rail-inner">
+            <button class="rail-link is-active" type="button" data-chapter="0">
+              <span>01</span>上传文档
+            </button>
+            <button class="rail-link" type="button" data-chapter="1">
+              <span>02</span>优化脚本
+            </button>
+            <button class="rail-link" type="button" data-chapter="2">
+              <span>03</span>提取设定
+            </button>
+            <button class="rail-link" type="button" data-chapter="3">
+              <span>04</span>生成描述
+            </button>
+            <button class="rail-link" type="button" data-chapter="4">
+              <span>05</span>检查参考图
+            </button>
+            <button class="rail-link" type="button" data-chapter="5">
+              <span>06</span>生成视频
+            </button>
+          </div>
+        </nav>
+
+        <div class="container lesson-steps">
+          <article class="lesson-step" id="step-01">
+            <figure class="step-shot">
+              <img src="assets/step-01-upload.png" alt="即梦优化器上传文档界面" />
+              <figcaption>原视频 00:02 · 上传入口</figcaption>
+            </figure>
+            <div class="step-content">
+              <span class="step-number">01</span>
+              <p class="step-kicker">准备输入</p>
+              <h3>选择模型并上传小说</h3>
+              <p>
+                进入即梦优化器后先确认优化模型，再上传需要拆解的小说文件。系统支持将长文本作为后续脚本、角色和场景的统一来源。
+              </p>
+              <ul class="action-list">
+                <li><strong>选择模型</strong><span>先确定本次脚本优化使用的模型。</span></li>
+                <li><strong>上传文档</strong><span>选择 TXT、Markdown 或 Word 文件。</span></li>
+                <li><strong>确认状态</strong><span>文档名称出现后再开始生成。</span></li>
+              </ul>
+              <div class="checkpoint">
+                <span>完成标志</span>
+                文档已经出现在左侧列表，生成按钮可用。
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-step" id="step-02">
+            <figure class="step-shot">
+              <img src="assets/step-02-script.png" alt="AI 生成分镜脚本界面" />
+              <figcaption>原视频 00:14 · 脚本生成中</figcaption>
+            </figure>
+            <div class="step-content">
+              <span class="step-number">02</span>
+              <p class="step-kicker">脚本结构化</p>
+              <h3>让 AI 拆出完整分镜</h3>
+              <p>
+                系统会把小说转换为可执行的分镜脚本。生成后不要直接进入下一步，先检查故事中的人物、场景、镜头动作和对白是否一致。
+              </p>
+              <ul class="action-list">
+                <li><strong>查看人物</strong><span>名称、身份和外观描述保持前后一致。</span></li>
+                <li><strong>查看场景</strong><span>地点、时间和环境信息足够明确。</span></li>
+                <li><strong>查看镜头</strong><span>画面内容与对白能对应到同一情节。</span></li>
+              </ul>
+              <div class="checkpoint warning">
+                <span>重点检查</span>
+                这里的错误会继续传递到角色图、场景图和视频任务。
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-step" id="step-03">
+            <figure class="step-shot">
+              <img src="assets/step-03-extract.png" alt="角色和场景设定提取界面" />
+              <figcaption>原视频 00:38 · 设定提取</figcaption>
+            </figure>
+            <div class="step-content">
+              <span class="step-number">03</span>
+              <p class="step-kicker">建立统一设定</p>
+              <h3>提取角色与场景</h3>
+              <p>
+                脚本确认后进入设定提取。按项目风格选择角色和场景类型，再从文档中批量识别关键设定。
+              </p>
+              <ul class="action-list">
+                <li><strong>确认文档</strong><span>只勾选本次需要处理的小说。</span></li>
+                <li><strong>选择类型</strong><span>角色与场景风格要与成片方向一致。</span></li>
+                <li><strong>开始提取</strong><span>等待系统完成角色和场景识别。</span></li>
+              </ul>
+              <div class="checkpoint">
+                <span>完成标志</span>
+                角色、场景分类都有可编辑的设定条目。
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-step" id="step-04">
+            <figure class="step-shot">
+              <img src="assets/step-04-descriptions.png" alt="批量生成角色与场景描述界面" />
+              <figcaption>原视频 00:54 · 描述生成</figcaption>
+            </figure>
+            <div class="step-content">
+              <span class="step-number">04</span>
+              <p class="step-kicker">批量生成素材</p>
+              <h3>生成角色和场景描述</h3>
+              <p>
+                进入角色与场景页面后，系统会为每个条目生成可编辑的视觉描述。描述越清晰，后面的参考图越容易保持一致。
+              </p>
+              <ul class="action-list">
+                <li><strong>角色描述</strong><span>保留年龄、服装、发型和辨识特征。</span></li>
+                <li><strong>场景描述</strong><span>明确空间、光线、材质和氛围。</span></li>
+                <li><strong>逐项修订</strong><span>删除互相冲突或不属于当前剧情的信息。</span></li>
+              </ul>
+              <div class="checkpoint">
+                <span>完成标志</span>
+                每个关键角色和场景都有独立、可复用的描述。
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-step" id="step-05">
+            <figure class="step-shot">
+              <img src="assets/step-05-references.png" alt="角色与场景参考图结果" />
+              <figcaption>原视频 01:02 · 参考图结果</figcaption>
+            </figure>
+            <div class="step-content">
+              <span class="step-number">05</span>
+              <p class="step-kicker">结果质检</p>
+              <h3>逐项检查参考图</h3>
+              <p>
+                参考图生成后，重点看图像是否和条目描述对应。不要只看单张画面好不好看，还要检查同一角色在不同镜头里的稳定性。
+              </p>
+              <ul class="action-list">
+                <li><strong>人物一致</strong><span>脸型、服装、年龄和发型没有漂移。</span></li>
+                <li><strong>场景一致</strong><span>同一地点的结构、光线与陈设保持稳定。</span></li>
+                <li><strong>图文对应</strong><span>参考图没有混入其他角色或错误情节。</span></li>
+              </ul>
+              <div class="checkpoint warning">
+                <span>不合格处理</span>
+                先修改描述再重新生成，不要把错误参考图带入视频阶段。
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-step" id="step-06">
+            <figure class="step-shot">
+              <img src="assets/step-06-video.png" alt="视频生成参数配置界面" />
+              <figcaption>原视频 01:10 · 视频参数</figcaption>
+            </figure>
+            <div class="step-content">
+              <span class="step-number">06</span>
+              <p class="step-kicker">提交生成</p>
+              <h3>配置并批量生成视频</h3>
+              <p>
+                最后进入生成视频页面，按发布渠道确认模型、画幅、分辨率和帧数，再统一提交任务。
+              </p>
+              <ul class="action-list">
+                <li><strong>确认模型</strong><span>选择适合当前画面和动作的生成模型。</span></li>
+                <li><strong>确认规格</strong><span>统一画幅、分辨率、帧数和参考图设置。</span></li>
+                <li><strong>批量生成</strong><span>提交前再检查任务数量和镜头对应关系。</span></li>
+              </ul>
+              <div class="checkpoint success">
+                <span>工作流完成</span>
+                小说、脚本、角色、场景与视频任务已经串成一条完整流程。
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <strong>小说到视频工作流</strong>
+        <span>基于原始录屏整理 · 视频文件保持原始清晰度</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
